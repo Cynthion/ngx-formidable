@@ -40,7 +40,8 @@ describe('display-only value selection', () => {
       inputs: { options },
       value: 'red',
       decorated: true,
-      decoration: '<div formidableFieldLabel>Colour</div>'
+      decoration: '<div formidableFieldLabel>Colour</div>',
+      after: '<button type="button">Next</button>'
     });
 
     // The display input takes no pointer events, so a click on it lands on the field around it.
@@ -74,8 +75,9 @@ describe('display-only value selection', () => {
   });
 
   it('selects nothing as Tab brings focus in, as a keyboard entry into an input would', async () => {
-    (document.activeElement as HTMLElement).blur();
     await userEvent.tab();
+    await expect.element(page.getByRole('button', { name: 'Next' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
     await expect.element(combobox()).toHaveFocus();
 
     expect(selected()).toBe('');
