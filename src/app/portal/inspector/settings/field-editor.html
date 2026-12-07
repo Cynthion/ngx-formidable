@@ -289,14 +289,14 @@
     class="pc-select"
     [id]="'fe-type-' + f.id"
     [portalSelectedValue]="f.type ?? 'text'"
-    (change)="set('type', $any($event.target).value === 'text' ? undefined : $any($event.target).value)">
+    (change)="setType($any($event.target).value)">
     @for (entry of inputTypes; track entry[0]) {
     <option [value]="entry[0]">{{ entry[1] }}</option>
     }
   </select>
   <p class="pc-help">The native type. A password gets a toggle that shows it, and an email takes no mask.</p>
 </div>
-} @if (caps.mask) {
+} @if (caps.mask && f.type !== 'email') {
 <div class="pc-field">
   <label
     class="pc-label"
@@ -319,6 +319,7 @@
     (change)="set('showMaskTyped', $any($event.target).checked)" />
   Show The Mask While Typing
 </label>
+} @if (caps.mask) {
 <div class="pc-field">
   <label
     class="pc-label"

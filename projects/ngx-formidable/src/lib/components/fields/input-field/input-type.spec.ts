@@ -60,7 +60,8 @@ describe('input types', () => {
     it(`${type}: keyboard focus selects the value, so typing replaces it`, async () => {
       const bound = await bind({ inputs: { type }, value: 'a@b.ch' });
 
-      await userEvent.tab();
+      // Not `Tab`: Chromium selects on `Tab` by itself, so only focus without a pointer proves the field's own.
+      editor().focus();
       await expect.element(page.getByLabelText('Answer')).toHaveFocus();
       await userEvent.keyboard('x');
 

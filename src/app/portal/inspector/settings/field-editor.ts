@@ -83,6 +83,13 @@ export class FieldEditor {
     if (field) this.store.updateField(field.id, { [key]: value } as Partial<PortalFieldSpec>);
   }
 
+  // `text` is unset. An email takes no mask, so choosing it drops one.
+  protected setType(raw: string): void {
+    const type = raw === 'text' ? undefined : (raw as PortalFieldSpec['type']);
+    const field = this.field();
+    if (field) this.store.updateField(field.id, type === 'email' ? { type, mask: undefined } : { type });
+  }
+
   protected setNumber(key: keyof PortalFieldSpec, raw: string): void {
     const value = Number(raw);
     if (Number.isFinite(value)) this.set(key, value as PortalFieldSpec[typeof key]);

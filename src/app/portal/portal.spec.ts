@@ -1150,4 +1150,21 @@ describe('portal', () => {
 
     await expect.element(name).toHaveAttribute('type', 'text');
   });
+
+  it('drops the mask of an input the settings make an email, and offers none', async () => {
+    const warn = vi.spyOn(console, 'warn');
+    await openStudio();
+
+    const name = page.getByLabelText('Name On The Order', { exact: true });
+
+    await openPanel('Form', 'Settings', 'This Field');
+    await editField('Name On The Order');
+    await userEvent.fill(page.getByLabelText('Mask', { exact: true }), 'A*');
+    await userEvent.keyboard('{Tab}');
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Type' }), 'email');
+
+    await expect.element(name).toHaveAttribute('type', 'email');
+    await expect.element(page.getByLabelText('Mask', { exact: true })).not.toBeInTheDocument();
+    expect(warn.mock.calls.filter(([text]) => String(text).includes('`email`'))).toEqual([]);
+  });
 });

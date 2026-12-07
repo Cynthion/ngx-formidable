@@ -50,7 +50,6 @@ export const ADORNMENT_ALIGN_LABELS: Readonly<Record<FieldAdornmentAlignment, st
   value: 'The Value'
 };
 
-/** Display names for the panel positions. */
 /** Display names for the input field's native types. */
 export const INPUT_TYPE_LABELS: Readonly<Record<FormidableInputFieldType, string>> = {
   text: 'Text',
@@ -61,6 +60,7 @@ export const INPUT_TYPE_LABELS: Readonly<Record<FormidableInputFieldType, string
   search: 'Search'
 };
 
+/** Display names for the panel positions. */
 export const PANEL_POSITION_LABELS: Readonly<Record<FormidablePanelPosition, string>> = {
   left: 'Left',
   right: 'Right',

@@ -76,6 +76,14 @@ describe('input helpers', () => {
         )
       );
     });
+
+    it('writes into an `email` input, which has no caret to place', () => {
+      element.type = 'email';
+
+      replaceText(element, 'a@b.ch');
+
+      expect(element.value).toBe('a@b.ch');
+    });
   });
 
   describe('endOfMaskedValue', () => {
