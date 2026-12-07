@@ -136,6 +136,7 @@ describe('golden export', () => {
             'Spice',
             'How To Get It',
             'Delivery Address',
+            'Door Code',
             'Date',
             'Time',
             'Pay By',
@@ -177,6 +178,7 @@ describe('golden export', () => {
 
           await expect.poll(labels).toContain('Pick Up From');
           expect(labels()).not.toContain('Delivery Address');
+          expect(labels()).not.toContain('Door Code');
 
           await userEvent.click(page.getByRole('radio', { name: 'Card' }));
 

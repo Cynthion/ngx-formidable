@@ -493,6 +493,33 @@
   @include field-value-padding;
 }
 
+// The input field's host. It stacks the `<input>` and its password toggle in one grid cell, as the select's
+// host does with its arrow.
+@mixin input-field-host {
+  @include select-field-host;
+}
+
+// The input field's `<input>`, which leaves room for a password toggle beside its value.
+@mixin input-field-editor {
+  @include input-field;
+
+  grid-area: 1 / 1;
+
+  &.has-password-toggle {
+    padding-right: calc(#{field-padding-right()} + #{field-toggle-size()});
+  }
+
+  // The field's own toggle and clear button stand in for the ones Edge and Chrome draw into the input. Two
+  // rules, because a browser drops a whole selector list over the one pseudo-element it does not know.
+  &::-ms-reveal {
+    display: none;
+  }
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
 // A textarea: the box, its own height range and a top-aligned value.
 @mixin textarea-field {
   @include field-box;
@@ -629,6 +656,14 @@
   // The grid cell is the host's box; the toggle belongs inside the select's border and padding.
   margin-right: calc(#{field-border-thickness()} + #{field-padding-x()});
   pointer-events: none;
+}
+
+// A password field's toggle: placed like the select's arrow, but a button, so it takes the pointer.
+@mixin password-toggle {
+  @include select-toggle;
+  @include field-clear-button;
+
+  pointer-events: auto;
 }
 
 // #endregion

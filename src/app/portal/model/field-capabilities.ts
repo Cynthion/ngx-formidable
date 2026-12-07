@@ -21,6 +21,8 @@ interface PortalFieldCapabilities {
   readonly actionOption: boolean;
   /** Where the field's panel opens by the library's own default, which differs per field. `null` for no panel. */
   readonly panel: FormidablePanelPosition | null;
+  /** Whether the field takes a native `type`. */
+  readonly inputType: boolean;
   readonly mask: boolean;
   readonly textLength: boolean;
   readonly locale: boolean;
@@ -42,6 +44,7 @@ const OFF = {
   options: false,
   actionOption: false,
   panel: null,
+  inputType: false,
   mask: false,
   textLength: false,
   locale: false,
@@ -53,7 +56,7 @@ const OFF = {
 
 /** The capability table, keyed by field kind. Ships with the field model, before any editor reads it. */
 export const FIELD_CAPABILITIES: Readonly<Record<PortalFieldKind, PortalFieldCapabilities>> = {
-  'input': { ...HORIZONTAL, ...OFF, placeholder: true, mask: true, textLength: true, clear: true },
+  'input': { ...HORIZONTAL, ...OFF, placeholder: true, inputType: true, mask: true, textLength: true, clear: true },
   'textarea': { ...HORIZONTAL, ...OFF, placeholder: true, mask: true, textLength: true, clear: true },
   'select': { ...HORIZONTAL, ...OFF, placeholder: true, options: true, toggleIcon: true, clear: true },
   'dropdown': {

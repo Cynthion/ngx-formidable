@@ -232,6 +232,21 @@
       </div>
     </formidable-field-decorator>
   }
+  @if (!form.doorCode().hidden()) {
+    <formidable-field-decorator>
+      <formidable-input-field
+        type="password"
+        [formField]="form.doorCode" />
+      <div formidableFieldLabel>
+        Door Code
+      </div>
+      <div
+        formidableFieldHint
+        align="start">
+        Only the driver gets it.
+      </div>
+    </formidable-field-decorator>
+  }
   @if (!form.branch().hidden()) {
     <formidable-field-decorator>
       <formidable-dropdown-field
@@ -366,6 +381,7 @@
   <formidable-field-decorator>
     <formidable-input-field
       placeholder="you@example.com"
+      type="email"
       [formField]="form.email" />
     <div formidableFieldLabel>
       Email Address

@@ -125,14 +125,15 @@ Selecting a field in the preview selects it here, and a field chip opens this ta
 
 ### The Sample Form
 
-The sample form is a pizza order that starts filled in, so the filled, selected and floating-label states are on screen from the first load. Beyond a field of every type, it carries four things a single field cannot show on its own.
+The sample form is a pizza order that starts filled in, so the filled, selected and floating-label states are on screen from the first load. Beyond a field of every type, it carries five things a single field cannot show on its own.
 
-| Feature                | Where                                                                                                                           |
-| :--------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
-| **Groups**             | `When` and `Payment` each nest their fields under a key of their own in the model. `When` adds a rule that reports on the group |
-| **Conditional Fields** | The handover toggle decides whether the address or the branch is rendered, and the payment method whether the card number is    |
-| **A Template Picker**  | Choosing a pizza fills the sauce and the toppings, and leaves every other field alone                                           |
-| **A Masked Field**     | An unmasked and a masked input side by side                                                                                     |
+| Feature                | Where                                                                                                                                           |
+| :--------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Groups**             | `When` and `Payment` each nest their fields under a key of their own in the model. `When` adds a rule that reports on the group                 |
+| **Conditional Fields** | The handover toggle decides whether the address and the door code or the branch are rendered, and the payment method whether the card number is |
+| **A Template Picker**  | Choosing a pizza fills the sauce and the toppings, and leaves every other field alone                                                           |
+| **A Masked Field**     | An unmasked and a masked input side by side                                                                                                     |
+| **Input Types**        | The door code is a `password` field with its toggle, and the email address an `email` field                                                     |
 
 - **Every Field Type Is On Screen At Load**: some appear more than once for that reason.
 - **The Pizza Is A Starting Point**: its preset applies when the picker changes and never again, so later edits stand. **Custom** carries no preset and changes nothing.

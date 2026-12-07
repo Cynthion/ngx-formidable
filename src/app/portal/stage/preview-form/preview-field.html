@@ -3,6 +3,7 @@
 <formidable-field-decorator>
   @switch (field.kind) { @case ('input') {
   <formidable-input-field
+    [type]="field.type ?? 'text'"
     [placeholder]="field.placeholder"
     [autoFocus]="field.state.autoFocus"
     [clearable]="field.clearable"

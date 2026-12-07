@@ -42,7 +42,7 @@ export const SPARK_SVG = `
 </svg>`;
 
 // Deliberately not the library's own, so switching the App Defaults' icons shows on every toggle, month arrow,
-// clear button and selected option.
+// clear button, selected option and password toggle.
 export const PLUS_SVG = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${STROKE}>
   <path d="M5 12h14" />
@@ -98,6 +98,18 @@ export const CIRCLE_CHECK_SVG = `
   <path d="m8.5 12 2.5 2.5 4.5-5" />
 </svg>`;
 
+export const LOCK_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${STROKE}>
+  <rect x="5" y="11" width="14" height="10" rx="2" />
+  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+</svg>`;
+
+export const LOCK_OPEN_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ${STROKE}>
+  <rect x="5" y="11" width="14" height="10" rx="2" />
+  <path d="M8 11V7a4 4 0 0 1 7.9-1" />
+</svg>`;
+
 const icon = (svg: string) => ({ component: ExampleIcon, inputs: { svg, size: 20 } });
 
 /** What the App Defaults' `Custom` icons provide, the way a consumer's `provideNgxFormidable({ icons })` does. */
@@ -109,5 +121,7 @@ export const STUDIO_ICONS: FormidableIcons = {
   dateFieldPanelPrevious: icon(ARROW_LEFT_SVG),
   dateFieldPanelNext: icon(ARROW_RIGHT_SVG),
   fieldClear: icon(ERASER_SVG),
-  fieldOptionSelected: icon(CIRCLE_CHECK_SVG)
+  fieldOptionSelected: icon(CIRCLE_CHECK_SVG),
+  inputFieldPasswordToggle: icon(LOCK_SVG),
+  inputFieldPasswordToggleShown: icon(LOCK_OPEN_SVG)
 };

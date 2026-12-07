@@ -5,6 +5,7 @@ import {
   FieldLabelPosition,
   FormidableDefaults,
   FormidableEmptyHint,
+  FormidableInputFieldType,
   FormidablePanelPosition,
   FormidableReveal,
   FormidableToggleFieldLabelPosition
@@ -47,6 +48,16 @@ export const LABEL_POSITION_LABELS: Readonly<Record<FieldLabelPosition, string>>
 export const ADORNMENT_ALIGN_LABELS: Readonly<Record<FieldAdornmentAlignment, string>> = {
   center: 'Centre Of The Box',
   value: 'The Value'
+};
+
+/** Display names for the input field's native types. */
+export const INPUT_TYPE_LABELS: Readonly<Record<FormidableInputFieldType, string>> = {
+  text: 'Text',
+  password: 'Password',
+  email: 'Email',
+  tel: 'Phone',
+  url: 'URL',
+  search: 'Search'
 };
 
 /** Display names for the panel positions. */
@@ -213,6 +224,8 @@ export interface PortalFieldSpec {
   readonly clearable?: boolean;
 
   // Text fields
+  /** The input field's native `type`. Absent, it is `text`. */
+  readonly type?: FormidableInputFieldType;
   readonly mask?: string;
   readonly showMaskTyped?: boolean;
   readonly minLength?: number;

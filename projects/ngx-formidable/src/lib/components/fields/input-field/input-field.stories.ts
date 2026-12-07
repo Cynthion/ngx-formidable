@@ -41,3 +41,12 @@ export const StateInvalid: Story = {
 export const Masked: Story = {
   args: { value: '4111111111111111', mask: '0000 0000 0000 0000' }
 };
+
+/** The text hidden, and the toggle that shows it. */
+export const TypePassword: Story = {
+  args: { value: 'correct horse', type: 'password' }
+};
+
+export const PasswordToggleFalse: Story = {
+  args: { value: 'correct horse', type: 'password', passwordToggle: false }
+};

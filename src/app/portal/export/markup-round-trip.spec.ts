@@ -119,6 +119,16 @@ describe('markup import', () => {
     expect(result.notes).toEqual([]);
   });
 
+  it('round-trips the input type', () => {
+    const { result } = roundTrip(['doorCode', 'email', 'orderName']);
+
+    expect(Object.fromEntries(result.fields.map((field) => [field.name, field.type]))).toEqual({
+      doorCode: 'password',
+      email: 'email',
+      orderName: undefined
+    });
+  });
+
   it('recovers a camel-cased input the HTML parser lowercased', () => {
     const { result } = roundTrip(['phone']);
 
@@ -213,6 +223,7 @@ describe('markup import', () => {
     expect(result.fields.length).toBe(definition.fields.length);
     expect(result.notes).toEqual([
       { text: '@if (!form.address().hidden())', reason: 'in-the-schema' },
+      { text: '@if (!form.doorCode().hidden())', reason: 'in-the-schema' },
       { text: '@if (!form.branch().hidden())', reason: 'in-the-schema' },
       { text: '@if (!form.payment.cardNumber().hidden())', reason: 'in-the-schema' },
       // Lowercased, because the HTML parser lowercases every attribute name it reads.

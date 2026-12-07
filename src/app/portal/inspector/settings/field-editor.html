@@ -278,7 +278,25 @@
 <p class="pc-help">A {{ caps.layout }} layout leaves a prefix nothing to sit beside and no value to inset, so the slots are not rendered.</p>
 } @if (caps.mask || caps.textLength || f.kind === 'textarea') {
 <h3 class="pc-group-title">Text</h3>
-} @if (caps.mask) {
+} @if (caps.inputType) {
+<div class="pc-field">
+  <label
+    class="pc-label"
+    [for]="'fe-type-' + f.id">
+    <span class="pc-label-name">Type</span>
+  </label>
+  <select
+    class="pc-select"
+    [id]="'fe-type-' + f.id"
+    [portalSelectedValue]="f.type ?? 'text'"
+    (change)="setType($any($event.target).value)">
+    @for (entry of inputTypes; track entry[0]) {
+    <option [value]="entry[0]">{{ entry[1] }}</option>
+    }
+  </select>
+  <p class="pc-help">The native type. A password gets a toggle that shows it, and an email takes no mask.</p>
+</div>
+} @if (caps.mask && f.type !== 'email') {
 <div class="pc-field">
   <label
     class="pc-label"
@@ -301,6 +319,7 @@
     (change)="set('showMaskTyped', $any($event.target).checked)" />
   Show The Mask While Typing
 </label>
+} @if (caps.mask) {
 <div class="pc-field">
   <label
     class="pc-label"

@@ -89,6 +89,12 @@ export type FieldDefaultOptionMode = 'always' | 'fallback';
  */
 export type FormidablePanelPosition = 'left' | 'right' | 'full' | 'sheet';
 
+/**
+ * The native `type` of the input field's `<input>`: every text type the browser edits as one line of text.
+ * `password` adds a button that shows the text. `email` has no caret API, so it cannot take a `mask`.
+ */
+export type FormidableInputFieldType = 'text' | 'password' | 'email' | 'tel' | 'url' | 'search';
+
 /** Which side of the toggle's switch its `onLabel` / `offLabel` sits on. */
 export type FormidableToggleFieldLabelPosition = 'before' | 'after';
 
@@ -160,6 +166,10 @@ export interface FormidableIcons {
   dateFieldPanelPrevious?: FormidableIcon;
   /** The calendar's next-month button, a static copy like the previous. */
   dateFieldPanelNext?: FormidableIcon;
+  /** The password toggle of a `password` input field, while its text is hidden. */
+  inputFieldPasswordToggle?: FormidableIcon;
+  /** That toggle while the text is shown. Unset, `inputFieldPasswordToggle` stays. */
+  inputFieldPasswordToggleShown?: FormidableIcon;
 }
 
 /** The app-wide icons. Empty unless `provideNgxFormidable({ icons })` or a component provides it. */
@@ -177,6 +187,14 @@ export type FormidableClearLabelFn = (label: string) => string;
  */
 export const FORMIDABLE_CLEAR_LABEL = new InjectionToken<FormidableClearLabelFn>('FORMIDABLE_CLEAR_LABEL', {
   factory: () => (label) => `Clear ${label}`.trim()
+});
+
+/**
+ * InjectionToken for the accessible name of a `password` input field's password toggle, which reports
+ * whether the text is shown through `aria-pressed`. The default is `Show password`. Provide one to translate it.
+ */
+export const FORMIDABLE_PASSWORD_TOGGLE_LABEL = new InjectionToken<string>('FORMIDABLE_PASSWORD_TOGGLE_LABEL', {
+  factory: () => 'Show password'
 });
 
 /**

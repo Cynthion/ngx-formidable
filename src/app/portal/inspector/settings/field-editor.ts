@@ -3,6 +3,7 @@ import { FIELD_CAPABILITIES, FIELD_KIND_LABELS } from '../../model/field-capabil
 import {
   ADORNMENT_ALIGN_LABELS,
   FILTER_STRATEGY_LABELS,
+  INPUT_TYPE_LABELS,
   LABEL_POSITION_LABELS,
   LIBRARY_DEFAULTS,
   PANEL_POSITION_LABELS,
@@ -45,6 +46,7 @@ export class FieldEditor {
   protected readonly labelPositions = Object.entries(LABEL_POSITION_LABELS);
   protected readonly alignments = Object.entries(ADORNMENT_ALIGN_LABELS);
   protected readonly panelPositions = Object.entries(PANEL_POSITION_LABELS);
+  protected readonly inputTypes = Object.entries(INPUT_TYPE_LABELS);
   protected readonly filterStrategies = Object.entries(FILTER_STRATEGY_LABELS);
   protected readonly formatters = FORMATTERS;
   protected readonly locales = PORTAL_LOCALES;
@@ -79,6 +81,13 @@ export class FieldEditor {
   protected set<K extends keyof PortalFieldSpec>(key: K, value: PortalFieldSpec[K]): void {
     const field = this.field();
     if (field) this.store.updateField(field.id, { [key]: value } as Partial<PortalFieldSpec>);
+  }
+
+  // `text` is unset. An email takes no mask, so choosing it drops one.
+  protected setType(raw: string): void {
+    const type = raw === 'text' ? undefined : (raw as PortalFieldSpec['type']);
+    const field = this.field();
+    if (field) this.store.updateField(field.id, type === 'email' ? { type, mask: undefined } : { type });
   }
 
   protected setNumber(key: keyof PortalFieldSpec, raw: string): void {

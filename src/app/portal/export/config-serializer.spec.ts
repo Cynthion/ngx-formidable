@@ -46,7 +46,9 @@ describe('app config serializer', () => {
         '        dateFieldPanelPrevious: { component: ArrowLeftIcon },',
         '        dateFieldPanelNext: { component: ArrowRightIcon },',
         '        fieldClear: { component: EraserIcon },',
-        '        fieldOptionSelected: { component: CircleCheckIcon }',
+        '        fieldOptionSelected: { component: CircleCheckIcon },',
+        '        inputFieldPasswordToggle: { component: LockIcon },',
+        '        inputFieldPasswordToggleShown: { component: LockOpenIcon }',
         '      }',
         '    })'
       ].join('\n')
@@ -58,7 +60,7 @@ describe('app config serializer', () => {
 
     expect(config).toContain('    ...provideNgxFormidable({\n      icons: {');
     expect(config).toContain(
-      "import { ArrowLeftIcon, ArrowRightIcon, CalendarMinusIcon, CalendarPlusIcon, CircleCheckIcon, EraserIcon, MinusIcon, PlusIcon } from './icons';"
+      "import { ArrowLeftIcon, ArrowRightIcon, CalendarMinusIcon, CalendarPlusIcon, CircleCheckIcon, EraserIcon, LockIcon, LockOpenIcon, MinusIcon, PlusIcon } from './icons';"
     );
     expect(config).not.toContain('defaults:');
     expect(config).not.toContain('No defaults set');

@@ -46,6 +46,12 @@ const COMMON_ATTRIBUTES: readonly MarkupAttribute[] = [
 
 /** The kind-specific inputs, keyed by the member they map to. */
 const FIELD_ATTRIBUTES: readonly MarkupAttribute[] = [
+  {
+    name: 'type',
+    binding: false,
+    read: (s) => text(s.type),
+    write: (raw) => ({ type: raw.trim() as PortalFieldSpec['type'] })
+  },
   { name: 'mask', binding: false, read: (s) => text(s.mask), write: (raw) => ({ mask: raw }) },
   {
     name: 'minLength',
