@@ -2,9 +2,13 @@
 
 :host {
   font-family: var(--formidable-font-family);
-  display: block;
+  @include input-field-host;
 }
 
 .field {
-  @include input-field;
+  @include input-field-editor;
+}
+
+.password-toggle {
+  @include password-toggle;
 }

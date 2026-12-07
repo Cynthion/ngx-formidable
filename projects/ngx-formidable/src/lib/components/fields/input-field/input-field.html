@@ -2,8 +2,9 @@
 <!-- NgxMaskDirective only when mask exists -->
 <input
   #editorRef
-  type="text"
   class="field"
+  [type]="editorType()"
+  [class.has-password-toggle]="hasInFieldToggle()"
   [id]="fieldId"
   [placeholder]="placeholder()"
   [attr.name]="name()"
@@ -40,8 +41,9 @@
 } @else {
 <input
   #editorRef
-  type="text"
   class="field"
+  [type]="editorType()"
+  [class.has-password-toggle]="hasInFieldToggle()"
   [id]="fieldId"
   [placeholder]="placeholder()"
   [attr.name]="name()"
@@ -58,4 +60,15 @@
   (input)="onInput()"
   (focus)="onFocusChange(true)"
   (blur)="onFocusChange(false)" />
+} @if (hasInFieldToggle()) {
+<button
+  type="button"
+  class="password-toggle"
+  [attr.aria-label]="passwordToggleLabel"
+  [attr.aria-pressed]="isPasswordShown()"
+  [attr.aria-controls]="fieldId"
+  (mousedown)="$event.preventDefault()"
+  (click)="togglePassword()">
+  <formidable-field-icon [name]="isPasswordShown() ? 'inputFieldPasswordToggleShown' : 'inputFieldPasswordToggle'" />
+</button>
 }

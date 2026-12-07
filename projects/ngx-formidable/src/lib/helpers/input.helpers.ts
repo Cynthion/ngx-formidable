@@ -10,7 +10,8 @@ export function replaceText(elementRef: HTMLInputElement | HTMLTextAreaElement, 
   if (elementRef.value === text) return;
 
   elementRef.value = text;
-  elementRef.setSelectionRange(text.length, text.length);
+  // An `email` input has no caret, and throws for one.
+  if (elementRef.selectionStart !== null) elementRef.setSelectionRange(text.length, text.length);
 }
 
 /**

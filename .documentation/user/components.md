@@ -18,7 +18,7 @@ Every public component, directive, token and type, and what each accepts. How th
 
 | Field                                         | Selector                          | Value            | Use When                                          |
 | :-------------------------------------------- | :-------------------------------- | :--------------- | :------------------------------------------------ |
-| [`InputField`](#input-field)                  | `formidable-input-field`          | `string`         | One line of text, optionally masked               |
+| [`InputField`](#input-field)                  | `formidable-input-field`          | `string`         | One line of text, a password, an email address    |
 | [`TextareaField`](#textarea-field)            | `formidable-textarea-field`       | `string`         | Free text over several lines                      |
 | [`SelectField`](#select-field)                | `formidable-select-field`         | `string \| null` | One choice from the platform's own picker         |
 | [`DropdownField`](#dropdown-field)            | `formidable-dropdown-field`       | `string \| null` | One choice from a styled panel                    |
@@ -46,13 +46,13 @@ Every public component, directive, token and type, and what each accepts. How th
 
 ## Setup
 
-| Symbol                          | Kind      | Purpose                                                                                                                                                                                            |
-| :------------------------------ | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `provideNgxFormidable(config?)` | function  | Registers ngx-mask and the library's tokens. Goes in the `app.config.ts` providers, or an NgModule's root `providers`                                                                              |
-| `NgxFormidableConfig`           | interface | Its argument: `{ globalMaskConfig?: Partial<NgxMaskConfig>; defaults?: FormidableDefaults; icons?: FormidableIcons }`                                                                              |
-| `FormidableDefaults`            | interface | `labelPosition`, `prefixAlign`, `suffixAlign`, `panelPosition`, `revealOn`, `hideRequiredMarkers`, `clearable`, all optional                                                                       |
-| `FormidableIcons`               | interface | `fieldToggle`, `fieldToggleOpen`, `dateFieldToggle`, `dateFieldToggleOpen`, `dateFieldPanelPrevious`, `dateFieldPanelNext`, `fieldClear`, `fieldOptionSelected`, each an optional `FormidableIcon` |
-| `FormidableIcon`                | interface | `{ component: Type<unknown>; inputs?: Record<string, unknown> }`, rendered as `NgComponentOutlet` renders it                                                                                       |
+| Symbol                          | Kind      | Purpose                                                                                                                                                                                                                                                         |
+| :------------------------------ | :-------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provideNgxFormidable(config?)` | function  | Registers ngx-mask and the library's tokens. Goes in the `app.config.ts` providers, or an NgModule's root `providers`                                                                                                                                           |
+| `NgxFormidableConfig`           | interface | Its argument: `{ globalMaskConfig?: Partial<NgxMaskConfig>; defaults?: FormidableDefaults; icons?: FormidableIcons }`                                                                                                                                           |
+| `FormidableDefaults`            | interface | `labelPosition`, `prefixAlign`, `suffixAlign`, `panelPosition`, `revealOn`, `hideRequiredMarkers`, `clearable`, all optional                                                                                                                                    |
+| `FormidableIcons`               | interface | `fieldToggle`, `fieldToggleOpen`, `dateFieldToggle`, `dateFieldToggleOpen`, `dateFieldPanelPrevious`, `dateFieldPanelNext`, `fieldClear`, `fieldOptionSelected`, `inputFieldPasswordToggle`, `inputFieldPasswordToggleShown`, each an optional `FormidableIcon` |
+| `FormidableIcon`                | interface | `{ component: Type<unknown>; inputs?: Record<string, unknown> }`, rendered as `NgComponentOutlet` renders it                                                                                                                                                    |
 
 `globalMaskConfig` lands on `FORMIDABLE_MASK_DEFAULTS`, `defaults` on `FORMIDABLE_DEFAULTS` and `icons` on `FORMIDABLE_ICONS`. What each default sets, and how a component scopes them, is in [Getting Started](getting-started.md). So is the stylesheet import. What each icon replaces is under **Icons** in [Fields](fields.md).
 
@@ -160,7 +160,12 @@ There is no `isPanelOpen` input: the field closes its panel by itself, on a pick
 
 `formidable-input-field` · Value `string` · Shared and [Text Inputs](#text-inputs)
 
-No inputs of its own.
+| Input            | Type                       | Default  | Description                                                     |
+| :--------------- | :------------------------- | :------- | :-------------------------------------------------------------- |
+| `type`           | `FormidableInputFieldType` | `'text'` | The native `type`. An `email` field takes no `mask`             |
+| `passwordToggle` | `boolean`                  | `true`   | Whether a `password` field shows the toggle that shows its text |
+
+The password toggle is there only while the field is editable. Each type, and the toggle, are in **Input Types** in [Fields](fields.md).
 
 ### Textarea Field
 
@@ -359,6 +364,7 @@ Projected into a [`formidable-field-decorator`](#field-decorator), beside the fi
 | `radio-group-field`                | The `div[role=radiogroup]`       | `aria-labelledby`, `aria-readonly`, `aria-disabled`, `aria-activedescendant`                                                                       |
 | `checkbox-group-field`             | The `div[role=group]`            | `aria-labelledby`, `aria-readonly`, `aria-disabled`, `aria-activedescendant`                                                                       |
 
+- **Password Toggle**: a `password` input field's toggle is a `button` named `Show password`, with `aria-pressed` and `aria-controls` naming the `input`.
 - **Ids**: the decorator names its label `{fieldId}-label`, its hint row `{fieldId}-hint` and its messages `{fieldId}-errors`. A field names its panel `{fieldId}-panel` and each option `{fieldId}-option-{index}`.
 - **Without A Decorator**: a field emits no `aria-labelledby` and no `aria-describedby`, rather than pointing at ids that do not exist.
 - **Options**: an option's role follows its field: `option` in a listbox, reporting `aria-selected`, and `radio` or `checkbox` in a group, reporting `aria-checked`. A readonly or disabled option carries `aria-disabled`.
@@ -368,17 +374,18 @@ Projected into a [`formidable-field-decorator`](#field-decorator), beside the fi
 
 ## Tokens And Constants
 
-| Token Or Constant          | Purpose                                                                                                                        |
-| :------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| `FORMIDABLE_FIELD`         | Identifies a field to its decorator. A custom field provides it                                                                |
-| `FORMIDABLE_OPTION_FIELD`  | Identifies a field that hosts options. A custom option field provides it                                                       |
-| `FORMIDABLE_OPTION`        | Identifies an option to its field. A custom option provides it                                                                 |
-| `FORMIDABLE_MASK_DEFAULTS` | App-wide ngx-mask options, set by `provideNgxFormidable`                                                                       |
-| `FORMIDABLE_DEFAULTS`      | App-wide `FormidableDefaults`, set by `provideNgxFormidable` or scoped by a component's `providers`                            |
-| `FORMIDABLE_ICONS`         | App-wide `FormidableIcons`, set by `provideNgxFormidable` or scoped by a component's `providers`                               |
-| `FORMIDABLE_ERROR_MESSAGE` | Turns an error into its message text. Default: its `message`, else its `kind`                                                  |
-| `FORMIDABLE_CLEAR_LABEL`   | Turns a label's text into its clear button's accessible name. Default: `Clear` and the text, the `placeholder` without a label |
-| `NO_OPTIONS_TEXT`          | The default `noOptionsText`: `'No options available.'`                                                                         |
+| Token Or Constant                  | Purpose                                                                                                                        |
+| :--------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| `FORMIDABLE_FIELD`                 | Identifies a field to its decorator. A custom field provides it                                                                |
+| `FORMIDABLE_OPTION_FIELD`          | Identifies a field that hosts options. A custom option field provides it                                                       |
+| `FORMIDABLE_OPTION`                | Identifies an option to its field. A custom option provides it                                                                 |
+| `FORMIDABLE_MASK_DEFAULTS`         | App-wide ngx-mask options, set by `provideNgxFormidable`                                                                       |
+| `FORMIDABLE_DEFAULTS`              | App-wide `FormidableDefaults`, set by `provideNgxFormidable` or scoped by a component's `providers`                            |
+| `FORMIDABLE_ICONS`                 | App-wide `FormidableIcons`, set by `provideNgxFormidable` or scoped by a component's `providers`                               |
+| `FORMIDABLE_ERROR_MESSAGE`         | Turns an error into its message text. Default: its `message`, else its `kind`                                                  |
+| `FORMIDABLE_CLEAR_LABEL`           | Turns a label's text into its clear button's accessible name. Default: `Clear` and the text, the `placeholder` without a label |
+| `FORMIDABLE_PASSWORD_TOGGLE_LABEL` | The password toggle's accessible name. Default: `Show password`                                                                |
+| `NO_OPTIONS_TEXT`                  | The default `noOptionsText`: `'No options available.'`                                                                         |
 
 ---
 
@@ -395,6 +402,7 @@ Projected into a [`formidable-field-decorator`](#field-decorator), beside the fi
 | `FieldOptionRole`                    | `'option' \| 'radio' \| 'checkbox'`                                                                 |
 | `FieldValueAlignment`                | `'center' \| 'top'`                                                                                 |
 | `FormidableEmptyHint`                | `'underscores' \| 'format'`                                                                         |
+| `FormidableInputFieldType`           | `'text' \| 'password' \| 'email' \| 'tel' \| 'url' \| 'search'`                                     |
 | `FormidablePanelPosition`            | `'left' \| 'right' \| 'full' \| 'sheet'`                                                            |
 | `FormidableReveal`                   | `'touched' \| 'dirty' \| 'always'`                                                                  |
 | `FormidableToggleFieldLabelPosition` | `'before' \| 'after'`                                                                               |

@@ -154,6 +154,9 @@ export abstract class BaseField<T = string | null>
   protected selectOnKeyboardFocus(element: HTMLInputElement | HTMLTextAreaElement, isMasked: boolean): void {
     if (this.pointerPress) return;
 
+    // An `email` input has no caret to place, but selects all of itself.
+    if (element.selectionStart === null) return element.select();
+
     const end = isMasked ? endOfMaskedValue(element, this.maskPlaceholderCharacter) : element.value.length;
 
     element.setSelectionRange(0, end);

@@ -21,7 +21,9 @@ const ICONS = [
   '        dateFieldPanelPrevious: { component: ArrowLeftIcon },',
   '        dateFieldPanelNext: { component: ArrowRightIcon },',
   '        fieldClear: { component: EraserIcon },',
-  '        fieldOptionSelected: { component: CircleCheckIcon }',
+  '        fieldOptionSelected: { component: CircleCheckIcon },',
+  '        inputFieldPasswordToggle: { component: LockIcon },',
+  '        inputFieldPasswordToggleShown: { component: LockOpenIcon }',
   '      }'
 ].join('\n');
 
@@ -61,8 +63,8 @@ export function serializeAppConfig(defaults: FormidableDefaults, customIcons: bo
     "import { provideNgxFormidable } from '@cynthion/ngx-formidable';",
     ...(customIcons
       ? [
-          '// Stand-ins for your own icon components; the Studio draws a plus, a minus, two calendars, two arrows, an eraser and a circled check.',
-          "import { ArrowLeftIcon, ArrowRightIcon, CalendarMinusIcon, CalendarPlusIcon, CircleCheckIcon, EraserIcon, MinusIcon, PlusIcon } from './icons';"
+          '// Stand-ins for your own icon components; the Studio draws a plus, a minus, two calendars, two arrows, an eraser, a circled check and two locks.',
+          "import { ArrowLeftIcon, ArrowRightIcon, CalendarMinusIcon, CalendarPlusIcon, CircleCheckIcon, EraserIcon, LockIcon, LockOpenIcon, MinusIcon, PlusIcon } from './icons';"
         ]
       : []),
     '',

@@ -1133,4 +1133,21 @@ describe('portal', () => {
 
     await expect.element(notes).toHaveValue('123-456');
   });
+
+  it('applies the type the settings give an input', async () => {
+    await openStudio();
+
+    const name = page.getByLabelText('Name On The Order', { exact: true });
+
+    await openPanel('Form', 'Settings', 'This Field');
+    await editField('Name On The Order');
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Type' }), 'password');
+
+    await expect.element(name).toHaveAttribute('type', 'password');
+    expect(name.element().closest('formidable-input-field')!.querySelector('.password-toggle')).not.toBeNull();
+
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Type' }), 'text');
+
+    await expect.element(name).toHaveAttribute('type', 'text');
+  });
 });

@@ -268,6 +268,17 @@ export const PREVIEW_FIELDS: readonly PortalFieldSpec[] = [
       hintAlign: 'start'
     }
   }),
+  // A password field, which shows its text behind the eye. It goes with the address, so it leaves with it.
+  field({
+    id: 'doorCode',
+    kind: 'input',
+    sectionId: 'handover',
+    label: 'Door Code',
+    type: 'password',
+    span: 2,
+    visibleWhen: { field: 'pickup', equals: false },
+    decoration: { ...DECORATION, hint: 'Only the driver gets it.', hintAlign: 'start' }
+  }),
   // The second dropdown, and the reason the pair is workable: the pizza picker keeps the type on screen
   // while this half of the swap is destroyed.
   field({
@@ -383,6 +394,7 @@ export const PREVIEW_FIELDS: readonly PortalFieldSpec[] = [
     kind: 'input',
     sectionId: 'order',
     label: 'Email Address',
+    type: 'email',
     placeholder: 'you@example.com',
     autocompleteHint: 'email',
     decoration: { ...DECORATION, markRequired: true, hint: 'The receipt goes here.', hintAlign: 'start' }
@@ -443,6 +455,7 @@ export const PREVIEW_INITIAL_MODEL: Readonly<Record<string, unknown>> = {
   spice: 2,
   pickup: false,
   address: 'langstrasse',
+  doorCode: '4711',
   branch: null,
   when: { date: new Date(2026, 8, 25), time: new Date(2000, 0, 1, 19, 30) },
   payment: { method: 'card', cardNumber: '4242424242424242' },

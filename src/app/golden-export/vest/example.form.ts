@@ -20,6 +20,7 @@ export interface ExampleFormModel {
   spice: number;
   pickup: boolean;
   address: string | null;
+  doorCode: string;
   branch: string | null;
   when: {
     date: Date | null;
@@ -46,6 +47,7 @@ export const initialExampleFormModel: ExampleFormModel = {
   spice: 0,
   pickup: false,
   address: null,
+  doorCode: '',
   branch: null,
   when: {
     date: null,
@@ -156,6 +158,7 @@ export const exampleSchema = schema<ExampleFormModel>((path) => {
   min(path.spice, 0);
   max(path.spice, 4);
   hidden(path.address, (context) => context.valueOf(path.pickup) !== false);
+  hidden(path.doorCode, (context) => context.valueOf(path.pickup) !== false);
   hidden(path.branch, (context) => context.valueOf(path.pickup) !== true);
   hidden(path.payment.cardNumber, (context) => context.valueOf(path.payment.method) !== 'card');
   min(path.quantity, 1);

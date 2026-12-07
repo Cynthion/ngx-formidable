@@ -1,6 +1,6 @@
 # Fields
 
-How the library's fields behave: what every field shares, how options are supplied, where a panel opens, what the keyboard does, and how dates, times and masks are configured.
+How the library's fields behave: what every field shares, how options are supplied, where a panel opens, what the keyboard does, which types the input field takes, and how dates, times and masks are configured.
 
 Which field to pick, and the full input list for each, is in [Components](components.md). What goes _around_ a field (label, prefix, suffix, hint, required marker) is in [Decoration](decoration.md). How a field binds to each forms API is in [Forms](forms.md).
 
@@ -175,7 +175,7 @@ Whatever the placement, the calendar scales to the width its panel has: `--formi
 
 ## Icons
 
-`select-field`, `dropdown-field`, `combobox-field` and `date-field` draw a toggle at their right edge, the date field's calendar draws its month arrows, the dropdown's and the combobox's panels check the selected option, and a `clearable` field draws its clear button. The library's own are chevrons, a check and a cross. A provider replaces them app-wide; a projected icon replaces a toggle's per field.
+`select-field`, `dropdown-field`, `combobox-field` and `date-field` draw a toggle at their right edge, the date field's calendar draws its month arrows, the dropdown's and the combobox's panels check the selected option, a `clearable` field draws its clear button, and a `password` field its password toggle. The library's own are chevrons, a check, a cross and an eye. A provider replaces them app-wide; a projected icon replaces a toggle's per field.
 
 **App-Wide**: `provideNgxFormidable` takes an `icons` object. Each icon is a component and the inputs to render it with, so an icon library's component goes in as it is:
 
@@ -195,6 +195,7 @@ provideNgxFormidable({
 - **Unset Stays The Library's**: an icon left out keeps the library's own.
 - **Open And Closed**: `fieldToggleOpen` shows while the panel is open; unset, `fieldToggle` stays. The select never shows it, because a page cannot ask whether a native list is open.
 - **Selected Option**: `fieldOptionSelected` replaces the check on the selected option of the dropdown's and the combobox's panels.
+- **Password Toggle**: `inputFieldPasswordToggle` shows while the password is hidden, `inputFieldPasswordToggleShown` while it shows; unset, `inputFieldPasswordToggle` stays. The library's own eye is struck through while the password shows.
 - **The Date Field's Own**: `dateFieldToggle` and `dateFieldToggleOpen` replace the toggle on the date field only, so a calendar can open from a calendar icon while a list opens from a chevron. Unset, `dateFieldToggleOpen` keeps `dateFieldToggle`; without either, the date field takes `fieldToggle` and `fieldToggleOpen`.
 - **One Size**: every icon sits centred in a box of `--formidable-icon-size`, which is also its `1em`, so an icon sized in `em`, as most icon components are, fills it. The library's own fill it too, drawn on the 24-unit grid most icon sets use, so an icon from such a set matches their scale.
 - **Text Color**: the library's own are stroked in the text color, so they follow the field's state colors. A provided icon drawn in `currentColor` does the same.
@@ -279,9 +280,52 @@ The date field passes a set of options straight through to [Pikaday](https://git
 
 ---
 
+## Input Types
+
+`input-field` takes the native `type` of its `<input>`, `text` by default. The model is the text in every type.
+
+| Type       | Use For          | Notes                                                                                |
+| :--------- | :--------------- | :----------------------------------------------------------------------------------- |
+| `text`     | Any other text   |                                                                                      |
+| `password` | A password       | Hides the text, and adds **The Password Toggle**. Edge's own reveal button is hidden |
+| `email`    | An email address | Takes no `mask`: it has no caret, which ngx-mask needs. A mask on it logs a warning  |
+| `tel`      | A phone number   |                                                                                      |
+| `url`      | A web address    |                                                                                      |
+| `search`   | A search term    | The browser's own clear button is hidden; `clearable` adds the field's own           |
+
+```html
+<formidable-input-field
+  type="password"
+  autocomplete="current-password"
+  [formField]="form.password" />
+```
+
+- **Autofill**: `autocomplete` is `off` until set. A sign-in form sets `current-password` and a sign-up form `new-password`, so a password manager fills and saves the field.
+- **Native Submit**: the `<input>` carries `name` and `type`, so a form a server receives without Angular posts it as it would a plain input.
+- **The Caret**: keyboard focus selects the text in every type, `email` included, as **The Caret On Focus** describes.
+- **No Number**: a `number` input reports an empty value while text such as `-` or `1e` is half typed. A number is a `mask`, such as `separator.2`, on a `text` field, or a `slider-field`.
+
+### The Password Toggle
+
+A `password` field draws an eye at its right edge. Pressing it shows the text, and pressing it again hides it. The model is left alone, and a click keeps focus and the caret in the field, so typing goes on.
+
+- **Keyboard**: `Tab` from the field reaches the toggle, `Enter` or `Space` presses it.
+- **Accessible Name**: `Show password`, with `aria-pressed` reporting whether the text shows. `FORMIDABLE_PASSWORD_TOGGLE_LABEL` replaces the wording:
+
+```ts
+providers: [{ provide: FORMIDABLE_PASSWORD_TOGGLE_LABEL, useValue: 'Passwort anzeigen' }];
+```
+
+- **Only While Editable**: a `readonly` or `disabled` field has no toggle, and its text is hidden again.
+- **Beside A Suffix**: a projected suffix and the clear button sit between the value and the toggle, as they do beside a panel toggle.
+- **Opt Out**: `passwordToggle` set to `false` leaves the toggle out.
+- **Icons**: `inputFieldPasswordToggle` and `inputFieldPasswordToggleShown`, see **Icons**.
+
+---
+
 ## Masking
 
-`input-field` and `textarea-field` mask through [ngx-mask](https://github.com/JsDaddy/ngx-mask), and take almost all of its options. Config resolves in three layers: a per-field `maskConfig` overrides the app-wide defaults, which override the library's own. A masked field writes the model on every keystroke, as an unmasked one does.
+`input-field` and `textarea-field` mask through [ngx-mask](https://github.com/JsDaddy/ngx-mask), and take almost all of its options. An `email` input field takes no mask, see **Input Types**. Config resolves in three layers: a per-field `maskConfig` overrides the app-wide defaults, which override the library's own. A masked field writes the model on every keystroke, as an unmasked one does.
 
 - **The Model Is What ngx-mask Reports**: the mask's literals stay out of the model unless `dropSpecialCharacters` is `false`. Typing `0791234567` into `000 000 00 00` writes `0791234567`, and `079 123 45 67` under `{ dropSpecialCharacters: false }`. A value written into the field renders through the mask either way.
 - **Two Lengths**: a rule such as `pattern()` or `minLength()` reads the model. The native `minlength` and `maxlength` count the text the editor shows, literals included, and `[formField]` writes a `minLength()` or `maxLength()` rule into them. On a masked field the two count different texts, so a length is stated with `pattern()`.

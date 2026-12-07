@@ -3,6 +3,7 @@ import { FIELD_CAPABILITIES, FIELD_KIND_LABELS } from '../../model/field-capabil
 import {
   ADORNMENT_ALIGN_LABELS,
   FILTER_STRATEGY_LABELS,
+  INPUT_TYPE_LABELS,
   LABEL_POSITION_LABELS,
   LIBRARY_DEFAULTS,
   PANEL_POSITION_LABELS,
@@ -45,6 +46,7 @@ export class FieldEditor {
   protected readonly labelPositions = Object.entries(LABEL_POSITION_LABELS);
   protected readonly alignments = Object.entries(ADORNMENT_ALIGN_LABELS);
   protected readonly panelPositions = Object.entries(PANEL_POSITION_LABELS);
+  protected readonly inputTypes = Object.entries(INPUT_TYPE_LABELS);
   protected readonly filterStrategies = Object.entries(FILTER_STRATEGY_LABELS);
   protected readonly formatters = FORMATTERS;
   protected readonly locales = PORTAL_LOCALES;
